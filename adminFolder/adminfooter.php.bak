@@ -1,0 +1,11 @@
+<div class="footer-container" style="margin-left:15%;margin-right:2%;  border-radius: 5px; bottom: 0; background-color: whitesmoke; height: 100px;">
+    <div class="bottom-content" style="display: flex; align-items: center; justify-content: center; height: 100%;">
+        <p style="text-align: center; padding: 5px;">
+            <a href="../about.php" style="color: royalblue; text-decoration: none;">
+                @copyright <?php echo date("Y"); ?> <span style="color: #228B22; font-size: 1.5em; font-weight: bold;">
+                   Bule Hora University Web-based Employee Hiring System, Developed By Software Engineering Group-2 Students
+                </span>
+            </a>
+        </p>
+    </div>
+</div>

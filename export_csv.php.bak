@@ -1,0 +1,27 @@
+<?php
+include "connection.php";
+
+if (isset($_GET['job_id'])) {
+    $job_id = $_GET['job_id'];
+
+    $sql = mysqli_query($conn, "SELECT * FROM candidate WHERE job_id='$job_id' AND status='selected'");
+    
+    $filename = "selected_candidates.csv";
+    $fp = fopen('php://output', 'w');
+    
+    $header = array('First Name', 'Last Name', 'Email', 'Experience', 'Education Level', 'CGPA', 'Applied Date', 'Status');
+    fputcsv($fp, $header);
+    
+    while ($row = mysqli_fetch_array($sql)) {
+        $selectInfo = mysqli_query($conn, "SELECT * FROM user WHERE user_id='" . $row['user_id'] . "'");
+        
+        while ($info = mysqli_fetch_array($selectInfo)) {
+            $data = array($info['fname'], $info['lname'], $info['email'], $row['experience'], $row['education_level'], $row['cgpa'], $row['applied_date'], $row['status']);
+            fputcsv($fp, $data);
+        }
+    }
+    
+    fclose($fp);
+    exit;
+}
+?>
